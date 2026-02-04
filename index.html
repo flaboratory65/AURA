@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA | High-End Integrative Medicine</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@200;300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #08090a;
+            --accent-gold: #c5a358;
+            --glass: rgba(255, 255, 255, 0.02);
+            --border: rgba(255, 255, 255, 0.08);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: #e5e5e5;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            letter-spacing: -0.02em;
+        }
+
+        /* Utilidades de Diseño */
+        .section-padding { @apply py-24 md:py-40 px-6 md:px-12; }
+        .max-container { @apply max-w-[1400px] mx-auto; }
+        
+        /* Animaciones */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .fade-up.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Estilos de Componentes */
+        .nav-glass {
+            background: rgba(8, 9, 10, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .gold-button {
+            @apply px-8 py-4 text-[10px] tracking-[0.3em] uppercase font-semibold transition-all duration-500;
+            background: var(--accent-gold);
+            color: #000;
+        }
+        .gold-button:hover {
+            background: #d4b87a;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(197, 163, 88, 0.2);
+        }
+
+        .card-service {
+            border: 1px solid var(--border);
+            @apply p-8 md:p-12 transition-all duration-700 bg-transparent relative overflow-hidden;
+        }
+        .card-service:hover {
+            border-color: var(--accent-gold);
+            background: rgba(197, 163, 88, 0.03);
+        }
+
+        .image-reveal {
+            @apply overflow-hidden relative grayscale transition-all duration-1000;
+        }
+        .image-reveal:hover {
+            @apply grayscale-0;
+        }
+        
+        /* Custom Scroll */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: var(--bg-dark); }
+        ::-webkit-scrollbar-thumb { background: var(--accent-gold); }
+    </style>
+</head>
+<body>
+
+    <!-- Navegación -->
+    <header class="fixed w-full z-[100] nav-glass h-20 flex items-center">
+        <div class="max-container w-full flex justify-between items-center px-6">
+            <div class="flex items-center space-x-4">
+                <span class="text-2xl font-light tracking-[0.5em] uppercase text-white">Aura</span>
+            </div>
+            
+            <nav class="hidden lg:flex space-x-12">
+                <a href="#metodo" class="text-[10px] tracking-[0.2em] uppercase hover:text-[#c5a358] transition-colors">El Método</a>
+                <a href="#terapias" class="text-[10px] tracking-[0.2em] uppercase hover:text-[#c5a358] transition-colors">Terapias</a>
+                <a href="#filosofia" class="text-[10px] tracking-[0.2em] uppercase hover:text-[#c5a358] transition-colors">Filosofía</a>
+            </nav>
+
+            <a href="#contacto" class="border border-[#c5a358] text-[#c5a358] px-6 py-2 text-[9px] tracking-[0.2em] uppercase hover:bg-[#c5a358] hover:text-black transition-all">
+                Membresía
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&q=80&w=2000" 
+                 class="w-full h-full object-cover opacity-40" alt="Ambiente Zen de Lujo">
+            <div class="absolute inset-0 bg-gradient-to-b from-transparent via-[#08090a]/50 to-[#08090a]"></div>
+        </div>
+
+        <div class="relative z-10 text-center px-6 max-w-5xl">
+            <p class="text-[11px] tracking-[0.8em] uppercase text-[#c5a358] mb-8 fade-up active">Bienestar de Alta Precisión</p>
+            <h1 class="text-6xl md:text-9xl font-light mb-12 fade-up active" style="transition-delay: 0.2s;">
+                Reescriba su <br> <span class="italic">Biología</span>.
+            </h1>
+            <div class="flex flex-col md:flex-row items-center justify-center gap-8 fade-up active" style="transition-delay: 0.4s;">
+                <a href="#terapias" class="gold-button">Explorar Protocolos</a>
+                <span class="text-[10px] tracking-widest uppercase opacity-40">Edición Limitada 2026</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- El Método (Grid Limpio) -->
+    <section id="metodo" class="section-padding max-container">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
+            <div class="fade-up">
+                <h2 class="text-4xl md:text-6xl font-light mb-10 leading-tight">La convergencia <br> de ciencia y paz.</h2>
+                <p class="text-lg font-light text-gray-400 mb-8 max-w-lg">
+                    No somos una clínica convencional. Somos un laboratorio de longevidad diseñado para aquellos cuya vida exige un rendimiento cognitivo y físico superior.
+                </p>
+                <div class="space-y-6">
+                    <div class="flex items-start space-x-6">
+                        <span class="text-[#c5a358] font-bold mt-1">01</span>
+                        <div>
+                            <h4 class="text-sm font-semibold tracking-widest uppercase mb-2">Diagnóstico Molecular</h4>
+                            <p class="text-xs text-gray-500">Análisis profundo de biomarcadores para un plan hiper-personalizado.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-6 border-t border-white/5 pt-6">
+                        <span class="text-[#c5a358] font-bold mt-1">02</span>
+                        <div>
+                            <h4 class="text-sm font-semibold tracking-widest uppercase mb-2">Entorno Controlado</h4>
+                            <p class="text-xs text-gray-500">Instalaciones con aire y agua filtrados a nivel grado médico.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="image-reveal fade-up">
+                <img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&q=80&w=1000" 
+                     class="w-full aspect-[4/5] object-cover" alt="Terapia de Agua de Lujo">
+            </div>
+        </div>
+    </section>
+
+    <!-- Terapias (Tarjetas Estructuradas) -->
+    <section id="terapias" class="section-padding bg-white/[0.01]">
+        <div class="max-container">
+            <div class="mb-24 text-center">
+                <h2 class="text-5xl font-light mb-6">Programas de Élite</h2>
+                <div class="w-20 h-px bg-[#c5a358] mx-auto"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3">
+                <div class="card-service fade-up">
+                    <h3 class="text-3xl italic mb-8">Biohacking</h3>
+                    <p class="text-sm text-gray-500 mb-12">Optimización de ciclos circadianos y recuperación mitocondrial acelerada.</p>
+                    <img src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&fit=crop&q=80&w=600" 
+                         class="w-full h-48 object-cover opacity-50 grayscale" alt="Tecnología Biohacking">
+                </div>
+                <div class="card-service border-l-0 md:border-l fade-up" style="transition-delay: 0.1s;">
+                    <h3 class="text-3xl italic mb-8">Ozonoterapia</h3>
+                    <p class="text-sm text-gray-500 mb-12">Revitalización sistémica mediante oxigenación avanzada de grado clínico.</p>
+                    <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecee?auto=format&fit=crop&q=80&w=600" 
+                         class="w-full h-48 object-cover opacity-50 grayscale" alt="Terapia de Ozono">
+                </div>
+                <div class="card-service border-l-0 md:border-l fade-up" style="transition-delay: 0.2s;">
+                    <h3 class="text-3xl italic mb-8">Neuro-Zen</h3>
+                    <p class="text-sm text-gray-500 mb-12">Sincronización de ondas cerebrales para estados de flujo y enfoque máximo.</p>
+                    <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&q=80&w=600" 
+                         class="w-full h-48 object-cover opacity-50 grayscale" alt="Meditación Científica">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto (Formulario Limpio) -->
+    <section id="contacto" class="section-padding max-container">
+        <div class="bg-white/[0.02] border border-white/5 p-8 md:p-24">
+            <div class="max-w-2xl mx-auto text-center">
+                <h2 class="text-4xl md:text-6xl font-light mb-8 italic">Solicite acceso.</h2>
+                <p class="text-gray-500 text-sm tracking-widest mb-16 uppercase">Consulta privada bajo cita estrictamente exclusiva.</p>
+                
+                <form class="space-y-12 text-left">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                        <div class="border-b border-white/10 py-4">
+                            <input type="text" placeholder="NOMBRE COMPLETO" class="bg-transparent w-full outline-none text-[10px] tracking-widest uppercase focus:text-[#c5a358] transition-colors">
+                        </div>
+                        <div class="border-b border-white/10 py-4">
+                            <input type="email" placeholder="EMAIL CORPORATIVO" class="bg-transparent w-full outline-none text-[10px] tracking-widest uppercase focus:text-[#c5a358] transition-colors">
+                        </div>
+                    </div>
+                    <div class="border-b border-white/10 py-4">
+                        <textarea rows="1" placeholder="REQUERIMIENTOS ESPECIALES" class="bg-transparent w-full outline-none text-[10px] tracking-widest uppercase focus:text-[#c5a358] transition-colors"></textarea>
+                    </div>
+                    <div class="pt-8 text-center">
+                        <button type="submit" class="gold-button w-full md:w-auto">Enviar Solicitud</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-20 border-t border-white/5 px-6">
+        <div class="max-container grid grid-cols-1 md:grid-cols-4 gap-12 text-[10px] tracking-[0.2em] uppercase font-light text-gray-600">
+            <div class="md:col-span-2">
+                <span class="text-xl text-white tracking-[0.4em] mb-6 block">Aura</span>
+                <p class="max-w-xs leading-loose">
+                    La excelencia en la salud es el único lujo que realmente importa. Sedes en Madrid, Zurich y Dubai.
+                </p>
+            </div>
+            <div>
+                <h5 class="text-white mb-6">Explorar</h5>
+                <ul class="space-y-4">
+                    <li><a href="#" class="hover:text-white transition-colors">Filosofía</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Privacidad</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Protocolos</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="text-white mb-6">Legal</h5>
+                <ul class="space-y-4">
+                    <li><a href="#" class="hover:text-white transition-colors">Membresía</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Cookies</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Términos</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll Reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+        // Form UX
+        document.querySelector('form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            btn.innerHTML = "PROCESANDO...";
+            setTimeout(() => {
+                btn.innerHTML = "SOLICITUD ENVIADA";
+                btn.style.background = "#fff";
+                e.target.reset();
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
